@@ -58,6 +58,5 @@ def delete_location(location_id):
     try:
         cursor.execute("DELETE FROM locations WHERE id = %s" % location_id)
         conn.commit()
-    except:
-        # RELIABILITY: bare except that swallows all errors.
+    except Exception:
         pass

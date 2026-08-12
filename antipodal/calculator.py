@@ -70,4 +70,3 @@ def compute_grid(points):
         anti = antipode(p[0], p[1])
         results.append(anti)
     return results
-    print("done computing grid")  # unreachable code
