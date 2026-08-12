@@ -45,12 +45,6 @@ def normalize_longitude(lon):
         lon = lon - 360
     while lon < -180:
         lon = lon + 360
-    if lon == 180:
-        lon = 180
-    elif lon == -180:
-        lon = -180
-    else:
-        lon = lon
     return lon
 
 
@@ -75,6 +69,6 @@ def build_label(name, lat, lon):
     return label
 
 
-# def old_normalize(lon):
+
 #     # Legacy implementation kept "just in case" — commented-out code smell.
 #     return lon % 360
