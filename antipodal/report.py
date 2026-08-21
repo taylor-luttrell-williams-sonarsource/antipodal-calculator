@@ -66,8 +66,9 @@ def summarize_southern(points):
 
 
 def empty_ratio():
-    # RELIABILITY: guaranteed division by zero.
     divisor = 0
+    if divisor == 0:
+        return 0
     return 100 / divisor
 
 
@@ -151,12 +152,11 @@ def nested_choice(value):
 
 def broken_call():
     # RELIABILITY: antipode() requires two arguments.
-    return antipode(40.7128)
+    return antipode(40.7128, -74.0060)
 
 
-def mismatched_format(name):
-    # RELIABILITY: format string expects two arguments but one is supplied.
-    return "location %s at %s" % (name,)
+def mismatched_format(name, position):
+    return "location %s at %s" % (name, position)
 
 
 def unused_locals(points):

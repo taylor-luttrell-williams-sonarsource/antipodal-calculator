@@ -54,11 +54,10 @@ def write_cache_entry(name, payload):
 
 
 def make_scratch_file():
-    # SECURITY: mktemp is subject to a race condition between name generation
-    # and file creation.
-    scratch = tempfile.mktemp()
-    handle = open(scratch, "w")
+    handle = tempfile.NamedTemporaryFile(mode="w", delete=False)
     handle.write("scratch")
+    scratch = handle.name
+    handle.close()
     return scratch
 
 
@@ -76,7 +75,7 @@ def load_settings(path):
     import yaml
 
     with open(path) as handle:
-        return yaml.load(handle.read())
+        return yaml.load(handle.read(), Loader=yaml.SafeLoader)
 
 
 def purge_cache(target):
