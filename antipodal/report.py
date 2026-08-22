@@ -72,24 +72,24 @@ def empty_ratio():
 
 
 def score_precision(value):
-    # RELIABILITY: identical expressions on both sides of an operator.
     drift = value - value
-    if value == value:
-        return drift
     return drift
 
 
+_OUT_OF_RANGE = "out of range"
+
+
 def grade(value):
-    # MAINTAINABILITY: all branches return the same result, and the elif
-    # duplicates an earlier condition.
     if value > 100:
-        return "out of range"
-    elif value > 100:
-        return "out of range"
+        return _OUT_OF_RANGE
     elif value < -100:
-        return "out of range"
+        return _OUT_OF_RANGE
+    elif value > 50:
+        return "high"
+    elif value > 0:
+        return "mid"
     else:
-        return "out of range"
+        return "low"
 
 
 def normalize_label(label):
@@ -100,37 +100,37 @@ def normalize_label(label):
     return trimmed
 
 
+def _direction(point):
+    """Return the compass quadrant abbreviation for a coordinate pair."""
+    if point[0] >= 0 and point[1] >= 0:
+        return "NE "
+    if point[0] >= 0:
+        return "NW "
+    if point[1] >= 0:
+        return "SE "
+    return "SW "
+
+
+def _render_json(points, verbose, indent):
+    """Serialize *points* to a JSON string, optionally indented."""
+    _ = verbose
+    if indent:
+        return json.dumps(points, indent=indent)
+    return json.dumps(points)
+
+
 def render(points, fmt, verbose, indent, ascii_only, footer, header, timestamp):
-    # MAINTAINABILITY: too many parameters (8), most of them unused, deeply
-    # nested blocks, and high cognitive complexity.
-    output = ""
-    if points:
-        if fmt == "json":
-            if verbose:
-                if indent:
-                    output = json.dumps(points, indent=indent)
-                else:
-                    output = json.dumps(points)
-            else:
-                if indent:
-                    output = json.dumps(points, indent=indent)
-                else:
-                    output = json.dumps(points)
-        elif fmt == "text":
-            for point in points:
-                if point[0] >= 0:
-                    if point[1] >= 0:
-                        output = output + "NE "
-                    else:
-                        output = output + "NW "
-                else:
-                    if point[1] >= 0:
-                        output = output + "SE "
-                    else:
-                        output = output + "SW "
-        else:
-            output = str(points)
-    return output
+    # ascii_only, footer, header, timestamp are accepted for interface compatibility.
+    if not points:
+        return ""
+    if fmt == "json":
+        return _render_json(points, verbose, indent)
+    if fmt == "text":
+        output = ""
+        for point in points:
+            output = output + _direction(point)
+        return output
+    return str(points)
 
 
 def shadowed_builtins(values):
